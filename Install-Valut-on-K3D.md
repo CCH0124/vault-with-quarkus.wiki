@@ -72,3 +72,35 @@ Your release is named vault. To learn more about the release, try:
   $ helm get manifest vault
 ```
 
+## Unseal Vault 
+
+```bash
+$ kubectl --namespace vault exec -it vault-0 -- vault operator init
+Unseal Key 1: aOhcaszM/VkqgdyqNTi6MrKTUj9LI3cuz7Wpb59vCKQ2
+Unseal Key 2: sD8SgkQHwgAggLnGIyP8kxc1jpdLSNgFvVHnHUJI5mS9
+Unseal Key 3: 9tVnJuHXZrFyKDxAFz89YmzslegtZlzln3PwBVpa968h
+Unseal Key 4: YqJYBIAsZvNDSIkyCaiQlEyqkM1EYy7ZtkgG5qzwTHN0
+Unseal Key 5: JlEPsfRigmYmrB8fZP6ZHLWvyKcNMVrN56PmS3lZuDTx
+# Root token
+Initial Root Token: hvs.2fVKDYNbdS1kxa186pWZuDWn 
+
+Vault initialized with 5 key shares and a key threshold of 3. Please securely
+distribute the key shares printed above. When the Vault is re-sealed,
+restarted, or stopped, you must supply at least 3 of these keys to unseal it
+before it can start servicing requests.
+
+Vault does not store the generated root key. Without at least 3 keys to
+reconstruct the root key, Vault will remain permanently sealed!
+
+It is possible to generate new unseal keys, provided you have a quorum of
+existing unseal keys shares. See "vault operator rekey" for more information.
+```
+
+```bash
+
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal aOhcaszM/VkqgdyqNTi6MrKTUj9LI3cuz7Wpb59vCKQ2
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal 9tVnJuHXZrFyKDxAFz89YmzslegtZlzln3PwBVpa968h
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal JlEPsfRigmYmrB8fZP6ZHLWvyKcNMVrN56PmS3lZuDTx
+
+```
+
