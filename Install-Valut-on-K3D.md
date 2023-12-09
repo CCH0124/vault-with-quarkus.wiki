@@ -50,8 +50,7 @@ $ kubectl get all -n ingress-nginx
 ```bash
 $ helm repo add hashicorp https://helm.releases.hashicorp.com
 $ helm search repo hashicorp/vault
-$ helm install vault hashicorp/vault --version 0.26.1 --namespace vault --create-namespace -f values.y
-aml
+$ helm install vault hashicorp/vault --version 0.26.1 --namespace vault --create-namespace -f values.yaml
 NAME: vault
 LAST DEPLOYED: Thu Nov 30 20:51:14 2023
 NAMESPACE: vault
@@ -76,13 +75,13 @@ Your release is named vault. To learn more about the release, try:
 
 ```bash
 $ kubectl --namespace vault exec -it vault-0 -- vault operator init
-Unseal Key 1: aOhcaszM/VkqgdyqNTi6MrKTUj9LI3cuz7Wpb59vCKQ2
-Unseal Key 2: sD8SgkQHwgAggLnGIyP8kxc1jpdLSNgFvVHnHUJI5mS9
-Unseal Key 3: 9tVnJuHXZrFyKDxAFz89YmzslegtZlzln3PwBVpa968h
-Unseal Key 4: YqJYBIAsZvNDSIkyCaiQlEyqkM1EYy7ZtkgG5qzwTHN0
-Unseal Key 5: JlEPsfRigmYmrB8fZP6ZHLWvyKcNMVrN56PmS3lZuDTx
-# Root token
-Initial Root Token: hvs.2fVKDYNbdS1kxa186pWZuDWn 
+Unseal Key 1: SOb6GoV2ScLTwDNzSy4igMSLjlMsW3DnpXc47/bm4Yxx
+Unseal Key 2: TuI2LjfKBxPgrmMWOvTYmjFcfgjFKrbnmloWWMPXYnov
+Unseal Key 3: JMY26yi9G1h14s7vvHB4aryF16Di3SnPj/W6kdseis6d
+Unseal Key 4: QKQdXjp2sqPOqluU/DFn3ogvOUD2MwtH4+NwTlL5ufRh
+Unseal Key 5: JBfWTtw/JSw+3iHbgNP1SXVQN94YztbXARZL682KCQMp
+
+Initial Root Token: hvs.QyjNEBlD8y5BH4KsYycz5k5K
 
 Vault initialized with 5 key shares and a key threshold of 3. Please securely
 distribute the key shares printed above. When the Vault is re-sealed,
@@ -98,9 +97,9 @@ existing unseal keys shares. See "vault operator rekey" for more information.
 
 ```bash
 
-kubectl --namespace vault exec -ti vault-0 -- vault operator unseal aOhcaszM/VkqgdyqNTi6MrKTUj9LI3cuz7Wpb59vCKQ2
-kubectl --namespace vault exec -ti vault-0 -- vault operator unseal 9tVnJuHXZrFyKDxAFz89YmzslegtZlzln3PwBVpa968h
-kubectl --namespace vault exec -ti vault-0 -- vault operator unseal JlEPsfRigmYmrB8fZP6ZHLWvyKcNMVrN56PmS3lZuDTx
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal SOb6GoV2ScLTwDNzSy4igMSLjlMsW3DnpXc47/bm4Yxx
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal JMY26yi9G1h14s7vvHB4aryF16Di3SnPj/W6kdseis6d
+kubectl --namespace vault exec -ti vault-0 -- vault operator unseal JBfWTtw/JSw+3iHbgNP1SXVQN94YztbXARZL682KCQMp
 
 ```
 
